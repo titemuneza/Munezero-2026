@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: bmi
-          image: muneza123/bmi-calculator:latest   # Jenkins replaces the tag with the build number
+          image: muneza123/munezero-2026:latest   # Jenkins replaces the tag with the build number
           ports:
             - containerPort: 3000
           readinessProbe:          # only send traffic when the app answers

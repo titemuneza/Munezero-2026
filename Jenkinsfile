@@ -6,7 +6,7 @@ pipeline {
     }
 
     environment {
-        IMAGE = "${params.DOCKERHUB_NAMESPACE}/bmi-calculator"
+        IMAGE = "${params.DOCKERHUB_NAMESPACE}/munezero-2026"
         TAG   = "${env.BUILD_NUMBER}"
     }
 
