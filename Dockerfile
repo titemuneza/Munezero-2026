@@ -1,20 +1,19 @@
-# Use the official Node.js slim image as the base
-FROM node
+# Small official Node image (the plain "node" image is about 1 GB)
+FROM node:20-alpine
 
-# Create and set the working directory
 WORKDIR /app
 
-# Copy package.json and package-lock.json (if present)
+# Install only production dependencies (better layer caching)
 COPY package*.json ./
+RUN npm ci --omit=dev
 
-# Install project dependencies
-RUN npm install
-
-# Copy the rest of the application code
+# Copy the application code
 COPY . .
 
-# Expose the application port
+ENV PORT=3000
 EXPOSE 3000
 
-# Define the container startup command
+# Run as the non-root "node" user
+USER node
+
 CMD ["node", "server.js"]
